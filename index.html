@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Hash · tabacaria e drinks</title>
+    <meta name="description" content="Hash: tabacaria e drinks no mesmo lugar. Conheça os copões, a história e onde encontrar. Venda proibida para menores de 18 anos." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="/site-hash/img/logo-mini.webp" type="image/webp" />
+    <!-- no dev do Vite o CSS entra pelo JS: o body espera escondido até src/estilo.js (ou 6 s; sem JS, o <noscript>) -->
+    <style>html{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#000}html:not(.com-estilo) body{visibility:hidden;animation:0s 6s forwards mostra}@keyframes mostra{to{visibility:visible}}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}</style>
+    <noscript><style>body{animation:none;visibility:visible!important}</style></noscript>
+    <script>document.documentElement.classList.add('js'); if (matchMedia('(hover: none)').matches) document.documentElement.classList.add('toque');</script>
+    <script type="module" crossorigin src="/site-hash/assets/index-DJJHfSuz.js"></script>
+    <link rel="stylesheet" crossorigin href="/site-hash/assets/index-D_iG3pe-.css">
+  </head>
+  <body>
+    <!-- Hash: confirmação de idade (tabaco e bebida alcoólica), antes da abertura -->
+    <div class="idade" data-idade-portao role="dialog" aria-modal="true" aria-labelledby="idade-titulo" hidden>
+      <div class="idade__cartao">
+        <img class="idade__logo" src="/site-hash/img/logo-mini.webp" alt="" width="160" height="148" />
+        <p class="idade__rotulo">Acesso restrito</p>
+        <h2 class="idade__titulo" id="idade-titulo">Você tem 18 anos ou mais?</h2>
+        <p class="idade__texto">Este site apresenta produtos de tabacaria e bebidas alcoólicas, cuja venda é proibida para menores de 18 anos.</p>
+        <div class="idade__acoes">
+          <button class="botao botao--cheio" type="button" data-idade="sim"><i aria-hidden="true"></i><span>Sim, tenho 18+</span></button>
+          <button class="botao" type="button" data-idade="nao"><i aria-hidden="true"></i><span>Não</span></button>
+        </div>
+        <p class="idade__recusa" data-idade-recusa hidden>Volte quando tiver 18 anos. Obrigado pela honestidade.</p>
+      </div>
+    </div>    <div class="barra" data-barra aria-hidden="true"><i></i></div>
+    <header class="nav" data-nav>
+  <a class="nav__marca" href="#inicio" aria-label="Hash, voltar ao início">
+    <img class="sol" src="/site-hash/img/logo-mini.webp" alt="" width="160" height="148" /><span>Hash</span>
+  </a>
+
+  <nav class="nav__links" aria-label="Seções">
+    <a class="link" href="#sabores"><span>Copões</span></a>
+    <a class="link" href="#tabacaria"><span>Tabacaria</span></a>
+    <a class="link" href="#historia"><span>História</span></a>
+    <a class="link" href="#processo"><span>Processo</span></a>
+    <a class="link" href="#onde-encontrar"><span>Onde encontrar</span></a>
+  </nav>
+
+  <div class="nav__acoes">
+    <div class="idioma" data-idioma>
+      <button class="idioma__botao" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma: português">
+        <span data-idioma-atual>PT</span>
+        <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg>
+      </button>
+      <ul class="idioma__lista" role="listbox" aria-label="Idioma">
+        <li role="option" aria-selected="true" data-valor="PT" tabindex="-1">Português</li>
+        <li role="option" aria-selected="false" data-valor="EN" tabindex="-1">English</li>
+        <li role="option" aria-selected="false" data-valor="ES" tabindex="-1">Español</li>
+      </ul>
+    </div>
+    <a class="botao" href="#onde-encontrar"><i aria-hidden="true"></i><span>Pedir</span></a>
+    <button class="nav__abre" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <i></i><i></i>
+    </button>
+  </div>
+</header>
+
+<!-- menu do celular: tela cheia, links grandes -->
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="menu__links" aria-label="Seções">
+    <a href="#sabores"><span>Copões</span></a>
+    <a href="#tabacaria"><span>Tabacaria</span></a>
+    <a href="#historia"><span>História</span></a>
+    <a href="#processo"><span>Processo</span></a>
+    <a href="#onde-encontrar"><span>Onde encontrar</span></a>
+  </nav>
+  <a class="botao botao--cheio" href="#onde-encontrar"><i aria-hidden="true"></i><span>Pedir</span></a>
+</div>
+
+    <main>
+      <!-- página 1: a capa da referência Hash; página 2: o palco do ProfLazy com os copões -->
+      <!-- capa (página 1): a referência "pagina hero" da Hash, refeita com os arquivos da marca, em camadas:
+     fundo verde quase preto → fumaça → emblema no centro → folhagem nas quinas.
+     Depois dela vem o palco do ProfLazy (o copão e os três copões nascendo da água). -->
+<section class="capa" id="topo" data-capa aria-label="Hash">
+  <p class="sr">Hash: tabacaria e drinks no mesmo lugar</p>
+  <div class="capa__fumacas" aria-hidden="true">
+    <img class="capa__fumaca capa__fumaca--a" data-anda src="/site-hash/img/fumaca.webp" alt="" width="1742" height="980" decoding="async" />
+    <img class="capa__fumaca capa__fumaca--a" data-anda src="/site-hash/img/fumaca.webp" alt="" width="1742" height="980" decoding="async" />
+    <img class="capa__fumaca capa__fumaca--b" src="/site-hash/img/fumaca.webp" alt="" width="1742" height="980" decoding="async" />
+    <img class="capa__fumaca capa__fumaca--c" src="/site-hash/img/fumaca.webp" alt="" width="1742" height="980" decoding="async" />
+  </div>
+  <div class="capa__centro"><img class="capa__emblema" data-capa-emblema src="/site-hash/img/logo.webp" alt="Emblema da Hash: pug com capacete militar dentro da mira dourada" width="922" height="854" decoding="async" /></div>
+  <div class="capa__plantas" aria-hidden="true">
+    <div class="capa__planta capa__planta--esq"><img src="/site-hash/img/planta-esquerda.webp" alt="" width="940" height="604" decoding="async" /></div>
+    <div class="capa__planta capa__planta--dir"><img src="/site-hash/img/planta-direita.webp" alt="" width="838" height="584" decoding="async" /></div>
+  </div>
+</section>
+
+      <!-- palco do topo: uma seção alta com o filme preso na tela (sticky). A intro (gota → lata) toca uma vez ao abrir e para
+     no último quadro, que é o hero. Rolando, o clipe 2 (as outras duas latas nascem da água) segue a rolagem quadro a
+     quadro até as três latas; os textos entram e saem por marcos, por tempo. -->
+<section class="palco" id="inicio" data-palco>
+  <div class="hero" data-hero data-estado="hero">
+    <div class="hero__filme" aria-hidden="true">
+      <img class="hero__quadro" data-quadro alt="" width="1920" height="1080" decoding="async" />
+      <video class="hero__video" data-video muted playsinline preload="auto" disablepictureinpicture></video>
+      <!-- clipe 2 em quadros; no celular, recorte quadrado mais largo que o da intro -->
+      <div class="hero__largo" data-largo>
+        <img class="hero__sabores-quadro" data-sabores-quadro alt="" width="1920" height="1080" decoding="async" />
+        <canvas class="hero__sabores" data-sabores-tela></canvas>
+      </div>
+    </div>
+
+    <!-- duas metades de largura igual; a lata fica no miolo e as palavras saem de trás dela -->
+    <h1 class="titulo" aria-label="Conheça a Hash">
+      <span class="metade metade--esq" aria-hidden="true"><span data-entra="titulo">Conheça</span></span>
+      <span class="metade metade--dir" aria-hidden="true"><span data-entra="titulo">a Hash</span></span>
+    </h1>
+
+    <p class="hero__lema">
+      <i class="fio" data-entra="fio" aria-hidden="true"></i>
+      <span class="linhas">
+        <span class="linha"><span data-entra="linha">Tabacaria e drinks</span></span>
+        <span class="linha"><span data-entra="linha">no mesmo lugar</span></span>
+      </span>
+    </p>
+
+    <div class="hero__lado">
+      <p class="linhas hero__apoio">
+        <span class="linha"><span data-entra="linha">Copões gelados.</span></span>
+        <span class="linha"><span data-entra="linha">Fumaça e boa conversa.</span></span>
+        <span class="linha"><span data-entra="linha">Só para maiores de 18.</span></span>
+      </p>
+    </div>
+
+    <!-- sabores: as três latas paradas; cada uma é um botão (hover apaga as outras) com o nome embaixo -->
+    <div class="sabores" id="sabores" data-sabores aria-label="Copões">
+      <div class="sabores__veus" aria-hidden="true">
+        <i class="sabores__veu" data-veu="laranja" style="--x: -349"></i>
+        <i class="sabores__veu" data-veu="melancia" style="--x: 4"></i>
+        <i class="sabores__veu" data-veu="maca-verde" style="--x: 351"></i>
+      </div>
+      <button class="lata" type="button" data-sabor="laranja" style="--x: -349" aria-pressed="false">
+        <span class="lata__nome linha"><span data-entra-sabores>Maracujá</span></span>
+        <span class="lata__estilo linha"><span data-entra-sabores>Copão<i> · </i><b>R$ [—]</b></span></span>
+      </button>
+      <button class="lata" type="button" data-sabor="melancia" style="--x: 4" aria-pressed="false">
+        <span class="lata__nome linha"><span data-entra-sabores>Melancia</span></span>
+        <span class="lata__estilo linha"><span data-entra-sabores>Copão<i> · </i><b>R$ [—]</b></span></span>
+      </button>
+      <button class="lata" type="button" data-sabor="maca-verde" style="--x: 351" aria-pressed="false">
+        <span class="lata__nome linha"><span data-entra-sabores>Maçã verde</span></span>
+        <span class="lata__estilo linha"><span data-entra-sabores>Smirnoff e Baly<i> · </i><b>R$ 10</b></span></span>
+      </button>
+
+      <p class="hero__lema sabores__lema">
+        <span class="linhas">
+          <span class="linha"><span data-entra-sabores>Um copão para</span></span>
+          <span class="linha"><span data-entra-sabores>cada noite</span></span>
+        </span>
+      </p>
+      <div class="hero__lado sabores__lado">
+        <a class="seta" href="#detalhe" data-sabores-seta>
+          <span class="seta__circulo" aria-hidden="true">
+            <svg class="seta__anel" viewBox="0 0 76 76"><circle cx="38" cy="38" r="37" pathLength="1000" /></svg>
+            <i class="seta__sol"></i>
+            <svg class="seta__ponta" viewBox="0 0 18 12"><path d="M0 6h16M11 1l5 5-5 5" /></svg>
+          </span>
+          <span class="linhas">
+            <span class="linha"><span data-entra-sabores>Conheça</span></span>
+            <span class="linha"><span data-entra-sabores>cada copão</span></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+      <!-- cada copão: o mesmo copo num mundo diferente, uma tela por copão.
+     A foto acompanha a rolagem (paralaxe); o texto entra por marco quando a tela chega. -->
+<section class="detalhe" id="detalhe" aria-label="Os copões">
+  <article class="sabor" id="sabor-melancia" data-revela-grupo>
+    <figure class="sabor__foto" aria-hidden="true">
+      <img src="/site-hash/img/sabor-melancia.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" data-paralaxe />
+    </figure>
+    <div class="sabor__texto">
+      <p class="sabor__estilo linha"><span data-revela>Copão</span></p>
+      <p class="sabor__frase linhas">
+        <span class="linha"><span data-revela>[preencher] a receita deste copão:</span></span>
+        <span class="linha"><span data-revela>a bebida, o energético e o gelo.</span></span>
+      </p>
+    </div>
+    <div class="sabor__ficha">
+      <p class="linha"><span data-revela>[—] ml · R$ [—]</span></p>
+      <a class="botao" href="#onde-encontrar" data-revela-botao><i aria-hidden="true"></i><span>Pedir</span></a>
+    </div>
+    <h2 class="sabor__nome"><span class="linha"><span data-revela>Melancia</span></span></h2>
+  </article>
+
+  <article class="sabor" id="sabor-laranja" data-revela-grupo>
+    <figure class="sabor__foto" aria-hidden="true">
+      <img src="/site-hash/img/sabor-laranja.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" data-paralaxe />
+    </figure>
+    <div class="sabor__texto">
+      <p class="sabor__estilo linha"><span data-revela>Copão</span></p>
+      <p class="sabor__frase linhas">
+        <span class="linha"><span data-revela>[preencher] a receita deste copão:</span></span>
+        <span class="linha"><span data-revela>a bebida, o energético e o gelo.</span></span>
+      </p>
+    </div>
+    <div class="sabor__ficha">
+      <p class="linha"><span data-revela>[—] ml · R$ [—]</span></p>
+      <a class="botao" href="#onde-encontrar" data-revela-botao><i aria-hidden="true"></i><span>Pedir</span></a>
+    </div>
+    <h2 class="sabor__nome"><span class="linha"><span data-revela>Maracujá</span></span></h2>
+  </article>
+
+  <article class="sabor" id="sabor-maca-verde" data-revela-grupo>
+    <figure class="sabor__foto" aria-hidden="true">
+      <img src="/site-hash/img/sabor-maca-verde.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" data-paralaxe />
+    </figure>
+    <div class="sabor__texto">
+      <p class="sabor__estilo linha"><span data-revela>Smirnoff e Baly</span></p>
+      <p class="sabor__frase linhas">
+        <span class="linha"><span data-revela>Vodka com energético de maçã verde</span></span>
+        <span class="linha"><span data-revela>e gelo de sabor até a borda.</span></span>
+      </p>
+    </div>
+    <div class="sabor__ficha">
+      <p class="linha"><span data-revela>[—] ml · R$ 10</span></p>
+      <a class="botao" href="#onde-encontrar" data-revela-botao><i aria-hidden="true"></i><span>Pedir</span></a>
+    </div>
+    <h2 class="sabor__nome"><span class="linha"><span data-revela>Maçã verde</span></span></h2>
+  </article>
+</section>
+
+      <!-- tabacaria: os produtos dos posts do Instagram da Hash (rosh, tabacos e sedas). As artes são os próprios posts.
+     Preços em [—] até o cliente mandar. Catálogo informativo, com o aviso do Ministério da Saúde. -->
+<section class="tabacaria" id="tabacaria" aria-labelledby="tabacaria-titulo">
+  <header class="tabacaria__topo" data-revela-grupo>
+    <h2 id="tabacaria-titulo" class="linhas"><span class="linha"><span data-revela>Tabacaria</span></span></h2>
+    <p class="tabacaria__apoio linhas">
+      <span class="linha"><span data-revela>Rosh, tabacos e sedas.</span></span>
+      <span class="linha"><span data-revela>Qual você prefere?</span></span>
+    </p>
+  </header>
+
+  <ul class="tabacaria__lista">
+    <li class="produto">
+      <figure class="produto__arte"><img src="/site-hash/img/tabacaria-rosh.webp" alt="Post Mix #Hash: dois pacotes de Ziggy, Fresh Melon e Fresh Lemon, com melão e limão" width="960" height="960" loading="lazy" decoding="async" /></figure>
+      <h3>Mix #Hash</h3>
+      <p class="produto__tipo">Rosh da casa</p>
+      <ul class="produto__itens">
+        <li><span>Ziggy Fresh Lemon 70% + Fresh Melon 30%</span><b>R$ [—]</b></li>
+      </ul>
+    </li>
+    <li class="produto">
+      <figure class="produto__arte"><img src="/site-hash/img/tabacaria-tabacos.webp" alt="Post Tabacos Premium: RAW Classic e Parvathi" width="960" height="960" loading="lazy" decoding="async" /></figure>
+      <h3>Tabacos</h3>
+      <p class="produto__tipo">Premium</p>
+      <ul class="produto__itens">
+        <li><span>RAW Classic</span><b>R$ [—]</b></li>
+        <li><span>Parvathi</span><b>R$ [—]</b></li>
+      </ul>
+    </li>
+    <li class="produto">
+      <figure class="produto__arte"><img src="/site-hash/img/tabacaria-sedas.webp" alt="Post Sedas: Zomo Natural Perfect, King Paper e Smoking Deluxe" width="960" height="960" loading="lazy" decoding="async" /></figure>
+      <h3>Sedas</h3>
+      <p class="produto__tipo">King size</p>
+      <ul class="produto__itens">
+        <li><span>Zomo Natural Perfect</span><b>R$ [—]</b></li>
+        <li><span>King Paper</span><b>R$ [—]</b></li>
+        <li><span>Smoking Deluxe</span><b>R$ [—]</b></li>
+      </ul>
+    </li>
+  </ul>
+
+  <p class="tabacaria__aviso">Produtos derivados do tabaco. Fumar causa câncer. Disque Saúde 136. Venda proibida para menores de 18 anos.</p>
+</section>
+
+      <!-- história: uma frase grande que acende linha a linha quando chega, e uma foto
+     larga com paralaxe. Sem rótulo, sem lista: a frase e a imagem. -->
+<section class="historia" id="historia" aria-label="História">
+  <div class="historia__frase" data-revela-grupo data-acende>
+    <p class="linhas">
+      <span class="linha"><span data-revela>Há 4 anos, a HASH vem construindo</span></span>
+      <span class="linha"><span data-revela>sua história no Sol Nascente,</span></span>
+      <span class="linha"><span data-revela>oferecendo aos clientes uma</span></span>
+      <span class="linha"><span data-revela>experiência especial, com qualidade,</span></span>
+      <span class="linha"><span data-revela>variedade e preços que cabem</span></span>
+      <span class="linha"><span data-revela>no seu bolso. Nossa trajetória</span></span>
+      <span class="linha"><span data-revela>é marcada pela dedicação e pelo</span></span>
+      <span class="linha"><span data-revela>compromisso de proporcionar</span></span>
+      <span class="linha"><span data-revela>sempre o melhor atendimento.</span></span>
+    </p>
+  </div>
+  <!-- a frente da casa (foto do cliente, em pé): no computador ela fica à direita com a legenda ao lado -->
+  <figure class="historia__foto historia__foto--frente" data-revela-grupo>
+    <div class="historia__moldura">
+      <img src="/site-hash/img/frente-hash.webp" alt="A frente da Hash à noite: o emblema do pug pendurado no muro pintado de estrelas, luzes penduradas na árvore e cadeiras" width="910" height="1600" loading="lazy" decoding="async" data-paralaxe />
+    </div>
+    <figcaption class="linhas">
+      <span class="linha"><span data-revela>A frente da Hash.</span></span>
+      <span class="linha"><span data-revela>@tabacariahash</span></span>
+    </figcaption>
+  </figure>
+</section>
+
+      <!-- produtos (era o "processo" da Akari): o mesmo trilho que anda de lado com a rolagem vertical, agora com os produtos da
+     Hash. Cards gerados por ferramentas/produtos.mjs. O id continua "processo" para os links do menu. -->
+<section class="processo" id="processo" aria-label="Produtos" data-trilho>
+  <div class="processo__palco">
+    <div class="processo__trilho" data-trilho-faixa>
+      <div class="processo__abre" data-revela-grupo>
+        <h2 class="linhas">
+          <span class="linha"><span data-revela>Tudo pra</span></span>
+          <span class="linha"><span data-revela>sua noite.</span></span>
+        </h2>
+        <p class="linhas">
+          <span class="linha"><span data-revela>Copões, essências, tabacos,</span></span>
+          <span class="linha"><span data-revela>sedas e narguilé.</span></span>
+        </p>
+      </div>
+      <figure class="passo">
+        <div class="passo__foto"><img src="/site-hash/img/produto-melancia.webp" alt="Copão de melancia com gelo" width="1024" height="1536" loading="lazy" decoding="async" /></div>
+        <figcaption><b>Copão Melancia</b><span>Gelo de sabor melancia. R$ [—]</span></figcaption>
+      </figure>
+      <figure class="passo">
+        <div class="passo__foto"><img src="/site-hash/img/produto-laranja.webp" alt="Copão de maracujá com gelo" width="1024" height="1536" loading="lazy" decoding="async" /></div>
+        <figcaption><b>Copão Maracujá</b><span>Gelo de sabor maracujá. R$ [—]</span></figcaption>
+      </figure>
+      <figure class="passo">
+        <div class="passo__foto"><img src="/site-hash/img/produto-maca-verde.webp" alt="Copão de maçã verde borbulhando" width="1024" height="1536" loading="lazy" decoding="async" /></div>
+        <figcaption><b>Copão Maçã Verde</b><span>Vodka Smirnoff com energético Baly de maçã verde e gelo de sabor. R$ 10</span></figcaption>
+      </figure>
+      <figure class="passo">
+        <div class="passo__foto"><img src="/site-hash/img/produto-ziggy-choco-menta.webp" alt="Embalagem da essência Ziggy Choco Menta 50g" width="1024" height="1536" loading="lazy" decoding="async" /></div>
+        <figcaption><b>Ziggy Choco Menta</b><span>Essência para narguilé, 50g. R$ [—]</span></figcaption>
+      </figure>
+      <figure class="passo">
+        <div class="passo__foto"><img src="/site-hash/img/produto-ziggy-morango-laranja.webp" alt="Embalagem da essência Ziggy Morango e Laranja 50g" width="1024" height="1536" loading="lazy" decoding="async" /></div>
+        <figcaption><b>Ziggy Morango e Laranja</b><span>Essência para narguilé, 50g. R$ [—]</span></figcaption>
+      </figure>
+      <figure class="passo">
+        <div class="passo__foto"><img src="/site-hash/img/produto-parvathi.webp" alt="Embalagem do tabaco Parvathi" width="1024" height="1536" loading="lazy" decoding="async" /></div>
+        <figcaption><b>Tabaco Parvathi</b><span>Tabaco natural para enrolar. R$ [—]</span></figcaption>
+      </figure>
+      <figure class="passo">
+        <div class="passo__foto"><img src="/site-hash/img/produto-amsterdam.webp" alt="Embalagem do tabaco Amsterdam 25g" width="1024" height="1536" loading="lazy" decoding="async" /></div>
+        <figcaption><b>Tabaco Amsterdam</b><span>Tabaco natural, 25g. R$ [—]</span></figcaption>
+      </figure>
+      <figure class="passo">
+        <div class="passo__foto"><img src="/site-hash/img/produto-sedas.webp" alt="Embalagens das sedas Smoking Brown King Size e Zomo Natural Perfect" width="1024" height="1536" loading="lazy" decoding="async" /></div>
+        <figcaption><b>Sedas</b><span>Smoking Brown King Size e Zomo Natural Perfect. R$ [—]</span></figcaption>
+      </figure>
+      <figure class="passo">
+        <div class="passo__foto"><img src="/site-hash/img/produto-narguile.webp" alt="Ilustração de um narguilé" width="1024" height="1536" loading="lazy" decoding="async" /></div>
+        <figcaption><b>Narguilé</b><span>[preencher] modelos e aluguel na casa. R$ [—]</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+      <!-- onde encontrar: as três latas num balcão à noite e um card de vidro com a busca por CEP. Os resultados são exemplo: a template não sabe onde o cliente
+     vende; sem nome de cidade. -->
+<section class="onde" id="onde-encontrar" aria-labelledby="onde-titulo">
+  <figure class="onde__foto" aria-hidden="true">
+    <!-- vídeo de drone até a Hash (cliente). motion/endereco.js escolhe: horizontal no computador, em pé no celular -->
+    <video data-endereco data-paralaxe muted loop playsinline preload="none" poster="/site-hash/img/endereco-largo.jpg" width="1280" height="720"></video>
+  </figure>
+  <div class="onde__card" data-revela-grupo>
+    <h2 id="onde-titulo" class="linhas">
+      <span class="linha"><span data-revela>Onde encontrar</span></span>
+    </h2>
+    <p class="onde__apoio linhas">
+      <span class="linha"><span data-revela>Loja, balcão e entrega. [preencher]</span></span>
+    </p>
+    <form class="busca" data-busca novalidate>
+      <label class="busca__campo">
+        <span class="busca__rotulo">Seu CEP</span>
+        <input name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" aria-describedby="busca-aviso" />
+      </label>
+      <button class="botao botao--cheio busca__ir" type="submit"><i aria-hidden="true"></i><span>Buscar</span></button>
+      <p class="busca__aviso" id="busca-aviso" role="status" aria-live="polite"></p>
+    </form>
+    <ul class="locais" data-locais hidden>
+      <li><b>Loja Hash</b><span>[preencher] endereço · distância</span><a class="link" href="#onde-encontrar"><span>Ver rota</span></a></li>
+      <li><b>Retirada no balcão</b><span>[preencher] horário</span><a class="link" href="#onde-encontrar"><span>Ver rota</span></a></li>
+      <li><b>Entrega Hash</b><span>[preencher] área e prazo</span><a class="link" href="#onde-encontrar"><span>Pedir</span></a></li>
+    </ul>
+  </div>
+</section>
+
+    </main>
+    <!-- rodapé: AKARI gigante em prata, cortado na base, com os links e o aviso legal -->
+<footer class="rodape" data-revela-grupo>
+  <div class="rodape__topo">
+    <nav class="rodape__links" aria-label="Seções">
+      <a class="link" href="#sabores"><span>Copões</span></a>
+      <a class="link" href="#tabacaria"><span>Tabacaria</span></a>
+      <a class="link" href="#historia"><span>História</span></a>
+      <a class="link" href="#processo"><span>Processo</span></a>
+      <a class="link" href="#onde-encontrar"><span>Onde encontrar</span></a>
+    </nav>
+    <div class="rodape__contato">
+      <a class="link" href="#onde-encontrar"><span>[preencher] e-mail ou WhatsApp</span></a>
+      <a class="link" href="https://instagram.com/tabacariahash" rel="noopener" target="_blank"><span>@tabacariahash</span></a>
+    </div>
+    <a class="botao" href="#inicio"><i aria-hidden="true"></i><span>Voltar ao topo</span></a>
+  </div>
+  <p class="rodape__aviso">Beba com moderação. Venda proibida para menores de 18 anos. Se beber, não dirija.</p>
+  <p class="rodape__legal"><span>© 2026 Hash</span><span>Tabacaria e drinks no mesmo lugar</span></p>
+  <p class="rodape__marca" aria-hidden="true"><span data-revela-marca>Hash</span></p>
+</footer>
+
+  </body>
+</html>
