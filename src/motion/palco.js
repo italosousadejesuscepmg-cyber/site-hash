@@ -38,10 +38,10 @@ export function palco({ reduzido }) {
   const sufixo = emPé ? '-celular' : '';
   seção.style.setProperty('--telas', TELAS);
 
-  const f = reduzido ? null : filme({ canvas: tela, base: `/frames/sabores${sufixo}` });
+  const f = reduzido ? null : filme({ canvas: tela, base: `${import.meta.env.BASE_URL}frames/sabores${sufixo}` });
   let temQuadro = false;
   f?.primeiro.then(() => { temQuadro = true; });
-  if (reduzido) quadro.src = `/img/sabores${sufixo}.jpg`;
+  if (reduzido) quadro.src = `${import.meta.env.BASE_URL}img/sabores${sufixo}.jpg`;
   // no celular, o quadrado encolhe até caber na largura com 6 px de folga de cada lado
   const sFim = () => (emPé ? Math.min(1, (innerWidth - 12) / largo.offsetWidth) : 1);
   hero.style.setProperty('--s', sFim());

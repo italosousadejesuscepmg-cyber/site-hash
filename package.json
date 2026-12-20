@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:github": "vite build --base=/site-hash/ --outDir dist-github --emptyOutDir",
     "preview": "vite preview",
     "hash": "node ferramentas/preparar-hash.mjs",
     "filme": "node ferramentas/filme-copoes.mjs"

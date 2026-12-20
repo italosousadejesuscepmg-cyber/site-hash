@@ -34,7 +34,7 @@ export function intro({ reduzido, aoParar }) {
   // sem vídeo: o quadro final em JPG, e o vídeo sai da página
   const semVideo = () => {
     if (parou) return;
-    quadro.src = emPe ? '/img/hero-celular.jpg' : '/img/hero.jpg';
+    quadro.src = emPe ? `${import.meta.env.BASE_URL}img/hero-celular.jpg` : `${import.meta.env.BASE_URL}img/hero.jpg`;
     hero.classList.add('is-parado');
     video.pause();
     video.removeAttribute('src');
@@ -54,6 +54,6 @@ export function intro({ reduzido, aoParar }) {
   video.addEventListener('playing', () => clearTimeout(desiste), { once: true });
   video.addEventListener('ended', () => { if (!parou) fim(); }, { once: true });
   video.addEventListener('error', semVideo, { once: true });
-  video.src = emPe ? '/video/intro-celular.mp4' : '/video/intro.mp4';
+  video.src = emPe ? `${import.meta.env.BASE_URL}video/intro-celular.mp4` : `${import.meta.env.BASE_URL}video/intro.mp4`;
   video.play().catch(semVideo);
 }
