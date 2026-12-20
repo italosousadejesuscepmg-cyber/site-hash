@@ -1,0 +1,71 @@
+/* Hash: a cara dos posts do Instagram (imagens instagram/, 2026-12-06), por cima do reskin.
+   - Títulos grandes: letra de pincel estilo pichação, verde sálvia #5C8C64 (a dos títulos "MIX #HASH", "TABACOS", "SEDAS").
+     A fonte dos posts é a BlowBrush (dafont, grátis para uso comercial); a Sedgwick Ave Display fica de reserva.
+   - Rótulos e textos: Montserrat (a dos "APRESENTAMOS" / "PREMIUM").
+   - Fundo das seções de texto: carvão #242424 (o dos posts). O palco e a capa seguem no preto/verde, onde a água foi filmada.
+   Fica por último na ordem dos CSS para valer sobre as regras de peso/largura da Archivo. */
+
+.titulo,
+.sabor__nome [data-revela],
+.processo__abre h2,
+.onde__card h2 [data-revela],
+.rodape__marca span,
+.idade__titulo,
+.tabacaria h2,
+.produto h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-stretch: normal;
+  letter-spacing: 0;
+}
+
+/* a letra de pincel é mais alta e mais larga que a Archivo condensada: os corpos fixos descem um pouco */
+.sabor__nome { font-size: clamp(64px, 11vw, 210px); line-height: 0.92; }
+.processo__abre h2 { font-size: clamp(38px, 4.6vw, 86px); line-height: 1; }
+.rodape__marca { font-size: 26vw; line-height: 0.86; }
+
+/* seções de texto no carvão dos posts */
+.sabor, .historia, .processo, .onde, .rodape { background: var(--carvao); }
+.sabor__foto::after {
+  background:
+    linear-gradient(to top, rgba(36, 36, 36, 0.94) 0%, rgba(36, 36, 36, 0.74) 30%, rgba(36, 36, 36, 0.32) 52%, transparent 70%),
+    linear-gradient(to bottom, rgba(36, 36, 36, 0.6), transparent 20%);
+}
+.onde::before { background: linear-gradient(90deg, rgba(36, 36, 36, 0.8), rgba(36, 36, 36, 0.2) 55%, transparent); }
+.rodape__marca span { background: linear-gradient(180deg, #8fbf96 0%, #5c8c64 45%, #3d6545 75%, #242424 100%); -webkit-background-clip: text; background-clip: text; }
+
+/* a folha dourada dos posts fica nos detalhes: o pontinho do estilo e o fio do lema */
+.sabor__estilo > span::before { background: var(--dourado); }
+
+@media (max-width: 760px) {
+  .sabor__nome { font-size: 16vw; }
+  .sabor__foto::after { background: linear-gradient(to top, var(--carvao) 0%, rgba(36, 36, 36, 0.35) 22%, transparent 45%), linear-gradient(to bottom, rgba(36, 36, 36, 0.55), transparent 22%); }
+  .onde::before { background: linear-gradient(0deg, rgba(36, 36, 36, 0.88), rgba(36, 36, 36, 0.2) 60%, transparent); }
+  .rodape__marca { font-size: 25vw; }
+}
+
+/* história: a foto da frente da casa é em pé. No computador o texto fica à esquerda e a foto à direita, num retrato
+   3:4 (as luzes, o emblema e as cadeiras), com a legenda embaixo dela. No celular, um embaixo do outro, foto em 4:5. */
+.historia:has(.historia__foto--frente) {
+  display: grid;
+  grid-template-columns: 1fr min(560px, 40vw);
+  align-items: center;
+  gap: clamp(40px, 5vw, 96px);
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+.historia:has(.historia__foto--frente) .historia__frase { padding: 0; }
+.historia:has(.historia__foto--frente) .historia__frase p { font-size: clamp(18px, 2.05vw, 40px); line-height: 1.18; }
+.historia__foto--frente { margin: 0; padding: 0; }
+.historia__foto--frente .historia__moldura { aspect-ratio: 3 / 4; }
+.historia__foto--frente .historia__moldura img { object-position: 50% 42%; }
+@media (max-width: 760px) {
+  .historia:has(.historia__foto--frente) { display: block; padding-left: 0; padding-right: 0; }
+  .historia:has(.historia__foto--frente) .historia__frase { padding: 0 var(--gutter); }
+  .historia:has(.historia__foto--frente) .historia__frase p { font-size: 4vw; }
+  .historia__foto--frente { margin-top: clamp(50px, 8vh, 90px); padding: 0 var(--gutter); }
+  .historia__foto--frente .historia__moldura { aspect-ratio: 4 / 5; }
+}
+/* onde encontrar: o vídeo de drone no lugar da foto dos copões (motion/endereco.js) */
+.onde__foto video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform: scale(1.12); will-change: transform; }
+@media (max-aspect-ratio: 4/5) { .onde__foto video { object-position: 50% 30%; } }@media (min-width: 761px) { .onde:has([data-endereco]) { align-items: flex-end; padding-bottom: clamp(36px, 7vh, 72px); } }

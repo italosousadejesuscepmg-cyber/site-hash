@@ -1,0 +1,43 @@
+<header class="nav" data-nav>
+  <a class="nav__marca" href="#inicio" aria-label="Hash, voltar ao início">
+    <img class="sol" src="/img/logo-mini.webp" alt="" width="160" height="148" /><span>Hash</span>
+  </a>
+
+  <nav class="nav__links" aria-label="Seções">
+    <a class="link" href="#sabores"><span>Copões</span></a>
+    <a class="link" href="#tabacaria"><span>Tabacaria</span></a>
+    <a class="link" href="#historia"><span>História</span></a>
+    <a class="link" href="#processo"><span>Processo</span></a>
+    <a class="link" href="#onde-encontrar"><span>Onde encontrar</span></a>
+  </nav>
+
+  <div class="nav__acoes">
+    <div class="idioma" data-idioma>
+      <button class="idioma__botao" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma: português">
+        <span data-idioma-atual>PT</span>
+        <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg>
+      </button>
+      <ul class="idioma__lista" role="listbox" aria-label="Idioma">
+        <li role="option" aria-selected="true" data-valor="PT" tabindex="-1">Português</li>
+        <li role="option" aria-selected="false" data-valor="EN" tabindex="-1">English</li>
+        <li role="option" aria-selected="false" data-valor="ES" tabindex="-1">Español</li>
+      </ul>
+    </div>
+    <a class="botao" href="#onde-encontrar"><i aria-hidden="true"></i><span>Pedir</span></a>
+    <button class="nav__abre" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <i></i><i></i>
+    </button>
+  </div>
+</header>
+
+<!-- menu do celular: tela cheia, links grandes -->
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="menu__links" aria-label="Seções">
+    <a href="#sabores"><span>Copões</span></a>
+    <a href="#tabacaria"><span>Tabacaria</span></a>
+    <a href="#historia"><span>História</span></a>
+    <a href="#processo"><span>Processo</span></a>
+    <a href="#onde-encontrar"><span>Onde encontrar</span></a>
+  </nav>
+  <a class="botao botao--cheio" href="#onde-encontrar"><i aria-hidden="true"></i><span>Pedir</span></a>
+</div>

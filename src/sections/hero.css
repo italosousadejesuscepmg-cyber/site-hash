@@ -1,0 +1,292 @@
+/* Hero: o vídeo da intro em tela cheia e a UI montada em volta da lata (no Hash, o copão: ferramentas/filme-copoes.mjs).
+   As medidas saem do quadro do vídeo (1920 × 1080): --k é quantos px de tela vale 1 px do vídeo. A lata ocupa
+   x 824–1094 e y 150–865 no quadro; o título, os textos e o miolo seguem essas medidas em qualquer tela. */
+.hero {
+  --k: calc(max(100svh, 600px) / 1080 * 1.05);
+  --lata: calc(var(--k) * 389);          /* largura do copão do hero na tela (586 de altura no quadro) */
+  --folga: calc(var(--k) * 78);          /* da lata até a palavra */
+  --miolo: calc(var(--lata) + var(--folga) * 2);
+  --centro: calc(var(--k) * 518);        /* altura do meio do copão do meio na tela (480 de altura, base em 758) */
+  --s: 1;                                /* escala do quadro das três latas (no celular, o recorte quadrado cabe na largura) */
+  position: sticky;
+  top: 0;
+  height: max(100svh, 600px);
+  overflow: clip;
+  background: var(--preto);
+}
+/* a seção alta: o hero fica preso enquanto a rolagem passa o clipe 2 (--telas vem de motion/palco.js) */
+.palco { position: relative; height: calc(max(100svh, 600px) * (var(--telas, 3.4) + 1)); background: var(--preto); }
+
+/* ---------- o filme ---------- */
+.hero__filme {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--k) * 1920);
+  height: calc(var(--k) * 1080);
+  transform: translateX(-50%);
+  /* em tela mais larga que 16:9 o vídeo não chega às bordas: as laterais somem no preto */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.hero__filme > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero__quadro { opacity: 0; }
+.hero.is-parado .hero__quadro { opacity: 1; }
+.hero.is-parado .hero__video { visibility: hidden; }
+/* nos sabores a intro some por baixo (no celular o clipe encolhe e ela apareceria em volta) */
+.hero.em-sabores .hero__video, .hero.em-sabores .hero__quadro { visibility: hidden; }
+/* clipe 2 (ida e volta) e o quadro das três latas para movimento reduzido: por cima da intro, invisíveis até a passagem */
+.hero__largo > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+
+/* ---------- título: duas metades iguais com a lata no miolo ---------- */
+.titulo {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: calc(var(--k) * 471);
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--titulo, 10vw);
+  font-weight: 800;
+  font-stretch: 72%;
+  line-height: 1;
+  letter-spacing: -0.006em;
+  text-transform: uppercase;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.metade { display: block; width: calc(50% - var(--miolo) / 2); }
+/* a palavra sai de trás da lata: o recorte vai até a borda da lata, não até a borda da metade */
+.metade--esq { text-align: right; clip-path: inset(-0.3em calc(var(--folga) * -1) -0.3em -0.3em); }
+.metade--dir { text-align: left; clip-path: inset(-0.3em -0.3em -0.3em calc(var(--folga) * -1)); }
+.metade > span {
+  display: inline-block;
+  padding: 0.04em 0;
+  /* ouro escovado (o aro do emblema): claro em cima, âmbar no meio, um brilho de volta embaixo */
+  background: var(--ouro);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- textos ---------- */
+.hero__lema {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  top: calc(var(--k) * 602);
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(14px, 1.4vw, 26px);
+  font-size: var(--f-lema);
+  letter-spacing: 0.34em;
+  line-height: 1.75;
+  text-transform: uppercase;
+}
+.hero__lema .fio { width: clamp(48px, 5.6vw, 104px); height: 1px; margin-top: 0.85em; background: var(--linha-forte); transform-origin: left; }
+
+.hero__lado {
+  position: absolute;
+  z-index: 2;
+  right: calc(var(--gutter) + var(--k) * 44);
+  top: calc(var(--k) * 606);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--k) * 66);
+}
+.hero__apoio {
+  font-size: var(--f-lema);
+  letter-spacing: 0.34em;
+  line-height: 1.75;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+/* ---------- seta para os sabores: o anel se desenha, o sol enche no hover ---------- */
+.seta { display: inline-flex; align-items: center; gap: clamp(16px, 1.6vw, 30px); }
+.seta__circulo { position: relative; flex: none; width: clamp(56px, 4.6vw, 84px); aspect-ratio: 1; display: grid; place-items: center; }
+.seta__anel { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: rotate(-90deg); }
+.seta__anel circle { fill: none; stroke: var(--linha-forte); stroke-width: 1; vector-effect: non-scaling-stroke; transition: stroke 0.4s; }
+.seta__sol { position: absolute; inset: 0; border-radius: 50%; background: var(--sol); transform: scale(0); transition: transform 0.7s var(--entra); }
+.seta__ponta { position: relative; width: 28%; fill: none; stroke: var(--tinta); stroke-width: 1.3; transition: transform 0.6s var(--entra); }
+.seta .linhas { font-size: var(--f-lema); letter-spacing: 0.34em; line-height: 1.75; text-transform: uppercase; }
+/* o hover anda a linha inteira: o span de dentro é do GSAP (entrada pela máscara) e não pode ter transição */
+.seta .linha { transition: transform 0.6s var(--entra); }
+.seta:hover .seta__sol, .seta:focus-visible .seta__sol { transform: scale(1); }
+.seta:hover .seta__anel circle, .seta:focus-visible .seta__anel circle { stroke: var(--sol); }
+.seta:hover .seta__ponta, .seta:focus-visible .seta__ponta { transform: translateX(3px); }
+.seta:hover .linha, .seta:focus-visible .linha { transform: translateX(4px); }
+.seta:hover .linha + .linha, .seta:focus-visible .linha + .linha { transition-delay: 0.04s; }
+.seta:active .seta__sol { transform: scale(0.9); transition-duration: 0.15s; }
+.seta:focus-visible { outline: none; }
+.seta:focus-visible .seta__circulo { outline: 1px solid var(--tinta); outline-offset: 6px; border-radius: 50%; }
+.toque .seta.is-tocado .seta__sol { transform: scale(1); }
+.toque .seta.is-tocado .seta__ponta { transform: translateX(3px); }
+
+/* ---------- sabores: as três latas paradas ----------
+   Medidas no quadro final do clipe 2 (o mesmo 1920 × 1080 da intro): centros das latas em x = 960 −349, +4 e +351,
+   tampas em y ≈ 172, bases em y ≈ 760. A posição na tela: x = 50% + s·k·x e y = centro + s·k·(y − 508). */
+.sabores { position: absolute; inset: 0; z-index: 2; visibility: hidden; pointer-events: none; }
+.sabores.is-on { visibility: visible; }
+.sabores.is-on .lata, .sabores.is-on .seta { pointer-events: auto; }
+.sabores__veus { position: absolute; inset: 0; }
+/* faixa escura sob os nomes: o reflexo some atrás do texto */
+.sabores__veus::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--centro) + var(--s) * var(--k) * 262);
+  height: calc(var(--s) * var(--k) * 200);
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.74) 38%, rgba(0, 0, 0, 0.74) 62%, transparent);
+  opacity: 0;
+  transition: opacity 0.9s var(--entra);
+}
+.sabores.is-cheio .sabores__veus::before { opacity: 1; }
+/* véu sobre as latas que não estão em foco */
+.sabores__veu {
+  position: absolute;
+  left: calc(50% + var(--s) * var(--k) * var(--x));
+  top: calc(var(--centro) - var(--s) * var(--k) * 320);
+  width: calc(var(--s) * var(--k) * 400);
+  height: calc(var(--s) * var(--k) * 760);
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.64);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+  opacity: 0;
+  transition: opacity 0.6s var(--entra);
+}
+.sabores__veu.is-apagada { opacity: 1; }
+
+.lata {
+  position: absolute;
+  left: calc(50% + var(--s) * var(--k) * var(--x));
+  top: calc(var(--centro) - var(--s) * var(--k) * 240);
+  width: calc(var(--s) * var(--k) * 330);
+  height: calc(var(--s) * var(--k) * 640);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  pointer-events: none;
+}
+.lata:focus-visible { outline: none; }
+.lata__nome {
+  position: relative;
+  font-size: clamp(14px, 1.25vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.4s;
+}
+.lata__nome span { margin-right: -0.42em; }
+.lata__estilo {
+  margin-top: 0.7em;
+  font-size: var(--f-rotulo);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--tinta-2);
+  transition: color 0.4s;
+}
+.lata__estilo span { margin-right: -0.26em; }
+.lata__estilo i { font-style: normal; }
+.lata__estilo b { font-weight: inherit; }
+/* o lado direito dos sabores encosta na margem: a lata da direita fica perto */
+.sabores__lado { right: var(--gutter); }
+/* tela mais estreita que 3:2: o lema não cabe entre a margem e a lata; fica só a seta, embaixo à direita */
+@media (max-aspect-ratio: 3/2) and (min-aspect-ratio: 4/5) {
+  .sabores__lema { display: none; }
+  .sabores__lado { top: auto; bottom: calc(var(--k) * 150); }
+}
+/* o sol do link: um pontinho acende antes do nome da lata em foco */
+.lata__nome::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: var(--sol);
+  transform: scale(0);
+  transition: transform 0.6s var(--entra);
+}
+.lata.is-foco .lata__nome::before, .lata[aria-pressed='true'] .lata__nome::before { transform: scale(1); }
+.lata:active .lata__nome::before { transform: scale(1.6); transition-duration: 0.12s; }
+.lata:focus-visible .lata__nome span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.sabores.tem-foco .lata:not(.is-foco) .lata__nome { color: var(--tinta-3); }
+.sabores.tem-foco .lata:not(.is-foco) .lata__estilo { color: var(--tinta-3); }
+.sabores.tem-foco .lata.is-foco .lata__estilo { color: var(--tinta); }
+
+/* ---------- antes da entrada: tudo escondido até a intro parar (sem JS, tudo aparece) ---------- */
+html.js .nav,
+html.js [data-entra] { opacity: 0; }
+
+/* ---------- telas largas e baixas: o título não pode encostar no menu ---------- */
+@media (min-aspect-ratio: 21/9) {
+  .hero__lado { right: var(--gutter); }
+}
+
+/* ---------- celular em pé: o vídeo recortado no meio, a lata menor e o título empilhado ---------- */
+@media (max-aspect-ratio: 4/5) {
+  .hero {
+    --k: calc(100svh / 1080 * 0.74);
+    --centro: 46svh;                       /* onde fica o meio da lata */
+    height: 100svh;
+    min-height: 560px;
+  }
+  .palco { height: calc(100svh * (var(--telas, 3.4) + 1)); }
+  /* o vídeo do celular é o recorte 720 × 1080 do meio do original (x 600–1320) */
+  .hero__filme {
+    top: calc(var(--centro) - var(--k) * 508);
+    width: calc(var(--k) * 720);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  /* o clipe 2 do celular é o recorte quadrado 1080 × 1080 do meio (x 420–1500): sai 180 px do vídeo para cada lado e
+     encolhe junto com o recuo da câmera até as três latas caberem na largura (--s-video, de 1 a --s) */
+  .hero__largo {
+    left: -25%;
+    right: auto;
+    width: 150%;
+    transform: scale(var(--s-video, 1));
+    transform-origin: 50% calc(var(--k) * 508);
+  }
+  .lata__nome { font-size: 12px; letter-spacing: 0.24em; }
+  .lata__nome span { margin-right: -0.24em; }
+  .lata__estilo { margin-top: 0.5em; font-size: 9px; letter-spacing: 0.16em; line-height: 1.5; }
+  .lata__estilo span { margin-right: -0.16em; }
+  /* estilo numa linha e teor na outra: as três colunas são estreitas */
+  .lata__estilo i { display: none; }
+  .lata__estilo b { display: block; }
+  .titulo {
+    top: 0;
+    bottom: 0;
+    display: block;
+    transform: none;
+    font-stretch: 94%;
+    letter-spacing: -0.02em;
+  }
+  .metade { position: absolute; left: 0; right: 0; width: auto; text-align: center; }
+  .metade--esq { bottom: calc(100% - var(--centro) + var(--k) * 330 + 6px); clip-path: inset(-0.3em -0.3em 0 -0.3em); }
+  .metade--dir { top: calc(var(--centro) + var(--k) * 352 + 6px); clip-path: inset(0 -0.3em -0.3em -0.3em); }
+
+  .hero__lema {
+    top: auto;
+    bottom: calc(26px + env(safe-area-inset-bottom));
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+  }
+  .hero__lema .fio { width: 26px; }
+  .hero__lado { right: var(--gutter); top: auto; bottom: calc(22px + env(safe-area-inset-bottom)); }
+  .hero__apoio, .seta .linhas { display: none; }
+  .seta__circulo { width: 58px; }
+}

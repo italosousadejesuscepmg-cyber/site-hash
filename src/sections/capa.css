@@ -1,0 +1,51 @@
+/* Capa (página 1): a referência "pagina hero" da Hash.
+   Medidas tiradas da referência (1099 × 592): emblema no centro com 30% da largura e 56% da altura; folhagem nas duas
+   quinas de baixo (a da esquerda com 43% da largura, a da direita com 38%), subindo até a metade da tela; fumaça
+   grande no alto à esquerda e embaixo, atrás do emblema. Fundo verde quase preto. */
+.capa {
+  position: relative;
+  height: max(100svh, 560px);
+  overflow: clip;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 48%, #0f1a12 0%, transparent 70%),
+    linear-gradient(180deg, #081009 0%, #0a130c 55%, #060b07 100%);
+}
+
+/* fumaça: sempre atrás do emblema */
+.capa__fumacas { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+/* height: auto — sem isso o atributo height="980" esticava a nuvem na vertical (faixas cinzas no celular) */
+.capa__fumaca { position: absolute; max-width: none; height: auto; will-change: transform; }
+/* a nuvem da esquerda atravessa a tela para a direita, devagar (motion/capa.js); scale espelha sem mexer no transform */
+.capa__fumaca--a { left: -26vw; top: -4%; width: 74vw; opacity: 0.5; scale: -1 1; }
+.capa__fumaca--b { left: 30vw; bottom: -38%; width: 66vw; opacity: 0.42; }
+.capa__fumaca--c { right: -34vw; top: 26%; width: 56vw; opacity: 0.22; }
+
+/* o emblema fica no centro por grade (o GSAP anima o transform dele sem tirar do lugar) */
+.capa__centro { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none; }
+.capa__emblema {
+  width: min(30vw, 60svh);
+  height: auto;
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55));
+}
+
+.capa__plantas { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.capa__planta { position: absolute; bottom: -2px; }
+.capa__planta img { width: 100%; height: auto; }
+.capa__planta--esq { left: 0; width: 42.8vw; transform-origin: 0% 100%; }
+.capa__planta--dir { right: 0; width: 38.2vw; transform-origin: 100% 100%; }
+
+/* antes da entrada (motion/capa.js): sem JS, tudo aparece */
+html.js .capa__emblema, html.js .capa__planta, html.js .capa__fumacas { opacity: 0; }
+
+/* celular em pé: o emblema cresce, as folhas ocupam mais da largura */
+@media (max-aspect-ratio: 4/5) {
+  .capa__centro { padding-bottom: 8svh; }
+  .capa__emblema { width: min(78vw, 46svh); }
+  .capa__planta--esq { width: 78vw; }
+  .capa__planta--dir { width: 70vw; }
+  /* no celular a nuvem precisa ser bem mais larga que a tela para cobrir a altura como na referência */
+  .capa__fumaca--a { left: -120vw; top: 8%; width: 230vw; opacity: 0.4; }
+  .capa__fumaca--b { left: -55vw; width: 240vw; bottom: 2%; opacity: 0.38; }
+  .capa__fumaca--c { display: none; }
+}

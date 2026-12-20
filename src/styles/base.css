@@ -1,0 +1,126 @@
+/* Hash: base, botões e o vocabulário de interação (o ouro do emblema que nasce no hover). */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--preto);
+  scrollbar-width: none;             /* a barra é própria (motion/barra.js) */
+}
+html::-webkit-scrollbar { display: none; }
+/* durante a intro a página não rola: o gesto acelera o vídeo até o fim (motion/intro.js) */
+html.na-intro { overflow: hidden; }
+body {
+  margin: 0;
+  background: var(--preto);
+  color: var(--tinta);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+img, svg, video { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+::selection { background: var(--sol); color: var(--sol-tinta); }
+
+:focus { outline: none; }
+:focus-visible { outline: 1px solid var(--tinta); outline-offset: 6px; border-radius: 2px; }
+
+/* rótulo espaçado em caixa alta: a margem negativa tira o rastro da última letra, para centralizar de verdade */
+.rotulo, .link, .botao, .idioma__botao {
+  font-size: var(--f-rotulo);
+  font-weight: 400;
+  letter-spacing: var(--rastro);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* ---------- link do menu: um pontinho de sol acende antes da palavra ---------- */
+.link { position: relative; display: inline-flex; align-items: center; padding: 10px 0; }
+.link span { display: block; margin-right: calc(var(--rastro) * -1); transition: transform 0.6s var(--entra), color 0.4s; }
+.link::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: var(--sol);
+  transform: scale(0);
+  transition: transform 0.6s var(--entra);
+}
+.link:hover span, .link:focus-visible span { transform: translateX(4px); }
+.link:hover::before, .link:focus-visible::before { transform: scale(1); }
+.link:active::before { transform: scale(1.6); transition-duration: 0.12s; }
+.link:focus-visible { outline: none; }
+
+/* ---------- botão em pílula: o sol sobe por dentro e enche ---------- */
+.botao {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(38px, 2.8vw, 50px);
+  padding: 0 2.9em;
+  border: 1px solid var(--linha-forte);
+  border-radius: var(--r-pilula);
+  overflow: hidden;
+  transition: border-color 0.5s, transform 0.3s var(--entra);
+}
+.botao span { margin-right: calc(var(--rastro) * -1); transition: color 0.5s var(--entra); }
+/* o ouro é claro: quando ele enche o botão, o texto escurece para continuar legível */
+.botao:hover span, .botao:focus-visible span, .botao--cheio span, .toque .botao.is-tocado span { color: var(--sol-tinta); }
+.botao i {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 100%;
+  width: 135%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sol);
+  transform: translate(-50%, 0) scale(0.35);
+  transition: transform 0.75s var(--entra);
+}
+.botao:hover, .botao:focus-visible { border-color: var(--sol); }
+.botao:hover i, .botao:focus-visible i { transform: translate(-50%, -64%) scale(1); }
+.botao:active { transform: scale(0.96); }
+.botao:focus-visible { outline-offset: 4px; border-radius: var(--r-pilula); }
+.botao--cheio { border-color: var(--sol); }
+.botao--cheio i { transform: translate(-50%, -64%) scale(1); }
+
+/* toque: o estado de hover vem no toque e some sozinho (motion/nav.js põe .is-tocado por 600 ms) */
+.toque .link.is-tocado::before { transform: scale(1); }
+.toque .link.is-tocado span { transform: translateX(4px); }
+.toque .botao.is-tocado { border-color: var(--sol); }
+.toque .botao.is-tocado i { transform: translate(-50%, -64%) scale(1); }
+
+/* ---------- barra de rolagem própria ---------- */
+.barra { position: fixed; z-index: 90; top: 0; right: 0; bottom: 0; width: 14px; opacity: 0; transition: opacity 0.5s var(--entra); }
+.barra.is-on, .barra:hover { opacity: 1; }
+.barra i {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  width: 4px;
+  border-radius: 4px;
+  background: rgba(242, 240, 235, 0.35);
+  transition: width 0.3s var(--entra), background-color 0.3s;
+  cursor: grab;
+}
+.barra:hover i, .barra.is-arrastando i { width: 7px; background: rgba(242, 240, 235, 0.6); }
+.barra.is-arrastando i { cursor: grabbing; }
+
+/* linhas que entram por máscara: folga em cima e embaixo para acento e descendente não serem cortados */
+.linhas { display: flex; flex-direction: column; }
+.linha { display: block; overflow: clip; padding: 0.12em 0 0.22em; margin: -0.12em 0 -0.22em; }
+.linha > span { display: block; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

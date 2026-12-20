@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Hash · tabacaria e drinks</title>
+    <meta name="description" content="Hash: tabacaria e drinks no mesmo lugar. Conheça os copões, a história e onde encontrar. Venda proibida para menores de 18 anos." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="/img/logo-mini.webp" type="image/webp" />
+    <!-- no dev do Vite o CSS entra pelo JS: o body espera escondido até src/estilo.js (ou 6 s; sem JS, o <noscript>) -->
+    <style>html { background: #000; color-scheme: dark; } html:not(.com-estilo) body { visibility: hidden; animation: mostra 0s 6s forwards; } @keyframes mostra { to { visibility: visible; } } html:not(.assentou) *, html:not(.assentou) ::before, html:not(.assentou) ::after { transition: none !important; }</style>
+    <noscript><style>body { visibility: visible !important; animation: none; }</style></noscript>
+    <script>document.documentElement.classList.add('js'); if (matchMedia('(hover: none)').matches) document.documentElement.classList.add('toque');</script>
+  </head>
+  <body>
+    <!-- Hash: confirmação de idade (tabaco e bebida alcoólica), antes da abertura -->
+    <div class="idade" data-idade-portao role="dialog" aria-modal="true" aria-labelledby="idade-titulo" hidden>
+      <div class="idade__cartao">
+        <img class="idade__logo" src="/img/logo-mini.webp" alt="" width="160" height="148" />
+        <p class="idade__rotulo">Acesso restrito</p>
+        <h2 class="idade__titulo" id="idade-titulo">Você tem 18 anos ou mais?</h2>
+        <p class="idade__texto">Este site apresenta produtos de tabacaria e bebidas alcoólicas, cuja venda é proibida para menores de 18 anos.</p>
+        <div class="idade__acoes">
+          <button class="botao botao--cheio" type="button" data-idade="sim"><i aria-hidden="true"></i><span>Sim, tenho 18+</span></button>
+          <button class="botao" type="button" data-idade="nao"><i aria-hidden="true"></i><span>Não</span></button>
+        </div>
+        <p class="idade__recusa" data-idade-recusa hidden>Volte quando tiver 18 anos. Obrigado pela honestidade.</p>
+      </div>
+    </div>    <div class="barra" data-barra aria-hidden="true"><i></i></div>
+    <!-- @secao nav -->
+    <main>
+      <!-- página 1: a capa da referência Hash; página 2: o palco do ProfLazy com os copões -->
+      <!-- @secao capa -->
+      <!-- @secao hero -->
+      <!-- @secao detalhe -->
+      <!-- @secao tabacaria -->
+      <!-- @secao historia -->
+      <!-- @secao processo -->
+      <!-- @secao onde -->
+    </main>
+    <!-- @secao rodape -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

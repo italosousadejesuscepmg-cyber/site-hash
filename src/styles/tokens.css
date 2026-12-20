@@ -1,0 +1,46 @@
+/* BlowBrush (Petar Acanski, dafont, grátis para uso comercial: public/fonts/blowbrush-licenca.txt): a mesma letra de pincel
+   dos posts do Instagram (MIX #HASH, TABACOS, SEDAS). O circunflexo dela sai como trema, então Â Ê Ô â ê ô ficam de fora
+   (unicode-range) e caem na Sedgwick Ave Display, a reserva. */
+@font-face {
+  font-family: 'BlowBrush';
+  src: url('/fonts/blowbrush.otf') format('opentype');
+  font-display: swap;
+  unicode-range: U+0000-00C1, U+00C3-00C9, U+00CB-00D3, U+00D5-00E1, U+00E3-00E9, U+00EB-00F3, U+00F5-024F, U+2000-206F, U+20AC;
+}
+
+/* Hash: tokens. Preto puro (o mesmo do fundo do vídeo), tinta quase branca e o ouro do aro do emblema no lugar do sol. */
+:root {
+  --preto: #000;
+  --tinta: #f2f0eb;
+  --tinta-2: #8b8984;
+  --tinta-3: #5f5d59;
+  --linha: rgba(242, 240, 235, 0.22);
+  --linha-forte: rgba(242, 240, 235, 0.55);
+
+  /* o verde sálvia dos posts do Instagram (títulos e caixas) no lugar do ouro como cor de ação */
+  --sol: #5c8c64;
+  --sol-forte: #78ab80;
+  --sol-tinta: #0d140f;   /* texto sobre o verde */
+  --verde-escuro: #54845c;
+  --carvao: #242424;      /* fundo dos posts */
+  --dourado: #c9a063;     /* as folhas douradas dos posts, só em detalhe */
+  --folha: #2f8f3a;       /* o verde do capacete e das folhas */
+
+  /* títulos: o verde dos posts com um brilho leve em cima (o nome --ouro ficou do reskin anterior) */
+  --ouro: linear-gradient(180deg, #8fbf96 0%, #6a9c72 38%, #5c8c64 62%, #527e5a 100%);
+
+  --sans: 'Montserrat Variable', 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --display: 'BlowBrush', 'Sedgwick Ave Display', 'Montserrat Variable', cursive;
+
+  /* rótulos espaçados em caixa alta (menu, botões, textos do hero) */
+  --f-rotulo: clamp(10px, 0.68vw, 13px);
+  --f-lema: clamp(11px, 0.92vw, 17px);
+  --rastro: 0.27em;
+
+  --gutter: clamp(16px, 4.8vw, 96px);
+  --r-pilula: 999px;
+
+  /* curvas da marca: entrada longa e mansa, saída curta */
+  --entra: cubic-bezier(0.16, 1, 0.3, 1);
+  --sai: cubic-bezier(0.55, 0, 0.75, 0.2);
+}

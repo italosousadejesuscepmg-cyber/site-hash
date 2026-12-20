@@ -1,0 +1,25 @@
+/* confirmação de idade: vidro escuro sobre o verde da marca */
+.idade {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center; padding: 16px;
+  background: radial-gradient(ellipse at 50% 40%, rgba(16, 12, 6, 0.94), rgba(0, 0, 0, 0.98));
+}
+.idade[hidden] { display: none; }
+.idade__cartao {
+  width: min(440px, 100%); text-align: center;
+  padding: 40px clamp(20px, 6vw, 40px) 32px;
+  border: 1px solid var(--linha); border-radius: 22px;
+  background: linear-gradient(180deg, rgba(30, 24, 14, 0.6), rgba(8, 8, 8, 0.88));
+}
+.idade__logo { width: 76px; height: auto; margin: 0 auto 18px; }
+.idade__rotulo { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sol); }
+.idade__titulo {
+  margin: 10px 0 12px; font-weight: 800; font-stretch: 72%;
+  font-size: clamp(28px, 7vw, 38px); line-height: 1.02; text-transform: uppercase;
+  background: var(--ouro); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.idade__texto { margin: 0 0 26px; color: var(--tinta-2); font-size: 14px; }
+.idade__acoes { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.idade__acoes .botao { height: 48px; color: var(--tinta); }
+.idade__acoes .botao--cheio { color: var(--sol-tinta); }
+.idade__recusa { margin-top: 18px; color: var(--sol-forte); font-size: 14px; }

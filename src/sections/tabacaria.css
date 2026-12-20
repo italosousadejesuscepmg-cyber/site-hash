@@ -1,0 +1,23 @@
+/* Tabacaria: catálogo dos posts do Instagram, no carvão dos posts, títulos de pincel em verde sálvia. */
+.tabacaria { padding: clamp(110px, 16vh, 180px) var(--gutter) clamp(80px, 12vh, 140px); background: var(--carvao); }
+.tabacaria__topo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; margin-bottom: clamp(40px, 6vh, 72px); }
+.tabacaria h2 { font-size: clamp(56px, 8vw, 150px); line-height: 0.95; }
+.tabacaria h2 .linha { padding: 0.1em 0 0.12em; margin: -0.1em 0 -0.12em; }
+.tabacaria h2 [data-revela] { color: var(--sol); }
+.tabacaria__apoio { font-size: var(--f-lema); letter-spacing: 0.34em; line-height: 1.75; text-transform: uppercase; color: var(--tinta); }
+
+.tabacaria__lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2vw, 36px); }
+.produto { display: flex; flex-direction: column; gap: 10px; }
+.produto__arte { margin: 0 0 10px; aspect-ratio: 1; overflow: clip; border-radius: 14px; background: #1c1c1c; }
+.produto__arte img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--entra); }
+@media (hover: hover) { .produto:hover .produto__arte img { transform: scale(1.04); } }
+.produto h3 { font-size: clamp(34px, 3vw, 56px); line-height: 1; color: var(--sol); }
+.produto__tipo { font-size: var(--f-rotulo); letter-spacing: var(--rastro); text-transform: uppercase; color: var(--dourado); }
+.produto__itens { display: flex; flex-direction: column; margin-top: 6px; border-top: 1px solid var(--linha); }
+.produto__itens li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--linha); font-size: 14px; line-height: 1.4; }
+.produto__itens b { flex: none; font-weight: 600; color: var(--tinta); }
+.tabacaria__aviso { margin-top: clamp(40px, 6vh, 64px); font-size: var(--f-rotulo); letter-spacing: 0.2em; line-height: 1.7; text-transform: uppercase; color: var(--tinta-2); }
+
+@media (max-width: 760px) {
+  .tabacaria__lista { grid-template-columns: 1fr; gap: 48px; }
+}

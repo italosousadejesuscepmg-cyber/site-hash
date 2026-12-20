@@ -1,0 +1,29 @@
+<!-- onde encontrar: as três latas num balcão à noite e um card de vidro com a busca por CEP. Os resultados são exemplo: a template não sabe onde o cliente
+     vende; sem nome de cidade. -->
+<section class="onde" id="onde-encontrar" aria-labelledby="onde-titulo">
+  <figure class="onde__foto" aria-hidden="true">
+    <!-- vídeo de drone até a Hash (cliente). motion/endereco.js escolhe: horizontal no computador, em pé no celular -->
+    <video data-endereco data-paralaxe muted loop playsinline preload="none" poster="/img/endereco-largo.jpg" width="1280" height="720"></video>
+  </figure>
+  <div class="onde__card" data-revela-grupo>
+    <h2 id="onde-titulo" class="linhas">
+      <span class="linha"><span data-revela>Onde encontrar</span></span>
+    </h2>
+    <p class="onde__apoio linhas">
+      <span class="linha"><span data-revela>Loja, balcão e entrega. [preencher]</span></span>
+    </p>
+    <form class="busca" data-busca novalidate>
+      <label class="busca__campo">
+        <span class="busca__rotulo">Seu CEP</span>
+        <input name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" aria-describedby="busca-aviso" />
+      </label>
+      <button class="botao botao--cheio busca__ir" type="submit"><i aria-hidden="true"></i><span>Buscar</span></button>
+      <p class="busca__aviso" id="busca-aviso" role="status" aria-live="polite"></p>
+    </form>
+    <ul class="locais" data-locais hidden>
+      <li><b>Loja Hash</b><span>[preencher] endereço · distância</span><a class="link" href="#onde-encontrar"><span>Ver rota</span></a></li>
+      <li><b>Retirada no balcão</b><span>[preencher] horário</span><a class="link" href="#onde-encontrar"><span>Ver rota</span></a></li>
+      <li><b>Entrega Hash</b><span>[preencher] área e prazo</span><a class="link" href="#onde-encontrar"><span>Pedir</span></a></li>
+    </ul>
+  </div>
+</section>

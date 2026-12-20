@@ -1,0 +1,79 @@
+<!-- palco do topo: uma seção alta com o filme preso na tela (sticky). A intro (gota → lata) toca uma vez ao abrir e para
+     no último quadro, que é o hero. Rolando, o clipe 2 (as outras duas latas nascem da água) segue a rolagem quadro a
+     quadro até as três latas; os textos entram e saem por marcos, por tempo. -->
+<section class="palco" id="inicio" data-palco>
+  <div class="hero" data-hero data-estado="hero">
+    <div class="hero__filme" aria-hidden="true">
+      <img class="hero__quadro" data-quadro alt="" width="1920" height="1080" decoding="async" />
+      <video class="hero__video" data-video muted playsinline preload="auto" disablepictureinpicture></video>
+      <!-- clipe 2 em quadros; no celular, recorte quadrado mais largo que o da intro -->
+      <div class="hero__largo" data-largo>
+        <img class="hero__sabores-quadro" data-sabores-quadro alt="" width="1920" height="1080" decoding="async" />
+        <canvas class="hero__sabores" data-sabores-tela></canvas>
+      </div>
+    </div>
+
+    <!-- duas metades de largura igual; a lata fica no miolo e as palavras saem de trás dela -->
+    <h1 class="titulo" aria-label="Conheça a Hash">
+      <span class="metade metade--esq" aria-hidden="true"><span data-entra="titulo">Conheça</span></span>
+      <span class="metade metade--dir" aria-hidden="true"><span data-entra="titulo">a Hash</span></span>
+    </h1>
+
+    <p class="hero__lema">
+      <i class="fio" data-entra="fio" aria-hidden="true"></i>
+      <span class="linhas">
+        <span class="linha"><span data-entra="linha">Tabacaria e drinks</span></span>
+        <span class="linha"><span data-entra="linha">no mesmo lugar</span></span>
+      </span>
+    </p>
+
+    <div class="hero__lado">
+      <p class="linhas hero__apoio">
+        <span class="linha"><span data-entra="linha">Copões gelados.</span></span>
+        <span class="linha"><span data-entra="linha">Fumaça e boa conversa.</span></span>
+        <span class="linha"><span data-entra="linha">Só para maiores de 18.</span></span>
+      </p>
+    </div>
+
+    <!-- sabores: as três latas paradas; cada uma é um botão (hover apaga as outras) com o nome embaixo -->
+    <div class="sabores" id="sabores" data-sabores aria-label="Copões">
+      <div class="sabores__veus" aria-hidden="true">
+        <i class="sabores__veu" data-veu="laranja" style="--x: -349"></i>
+        <i class="sabores__veu" data-veu="melancia" style="--x: 4"></i>
+        <i class="sabores__veu" data-veu="maca-verde" style="--x: 351"></i>
+      </div>
+      <button class="lata" type="button" data-sabor="laranja" style="--x: -349" aria-pressed="false">
+        <span class="lata__nome linha"><span data-entra-sabores>Maracujá</span></span>
+        <span class="lata__estilo linha"><span data-entra-sabores>Copão<i> · </i><b>R$ [—]</b></span></span>
+      </button>
+      <button class="lata" type="button" data-sabor="melancia" style="--x: 4" aria-pressed="false">
+        <span class="lata__nome linha"><span data-entra-sabores>Melancia</span></span>
+        <span class="lata__estilo linha"><span data-entra-sabores>Copão<i> · </i><b>R$ [—]</b></span></span>
+      </button>
+      <button class="lata" type="button" data-sabor="maca-verde" style="--x: 351" aria-pressed="false">
+        <span class="lata__nome linha"><span data-entra-sabores>Maçã verde</span></span>
+        <span class="lata__estilo linha"><span data-entra-sabores>Smirnoff e Baly<i> · </i><b>R$ 10</b></span></span>
+      </button>
+
+      <p class="hero__lema sabores__lema">
+        <span class="linhas">
+          <span class="linha"><span data-entra-sabores>Um copão para</span></span>
+          <span class="linha"><span data-entra-sabores>cada noite</span></span>
+        </span>
+      </p>
+      <div class="hero__lado sabores__lado">
+        <a class="seta" href="#detalhe" data-sabores-seta>
+          <span class="seta__circulo" aria-hidden="true">
+            <svg class="seta__anel" viewBox="0 0 76 76"><circle cx="38" cy="38" r="37" pathLength="1000" /></svg>
+            <i class="seta__sol"></i>
+            <svg class="seta__ponta" viewBox="0 0 18 12"><path d="M0 6h16M11 1l5 5-5 5" /></svg>
+          </span>
+          <span class="linhas">
+            <span class="linha"><span data-entra-sabores>Conheça</span></span>
+            <span class="linha"><span data-entra-sabores>cada copão</span></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
